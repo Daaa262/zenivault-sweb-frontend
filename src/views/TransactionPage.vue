@@ -1,15 +1,16 @@
 <template>
   <div class="transaction-page">
-    <HeaderUser />
+    <HeaderUser/>
 
     <main class="content">
       <h2>Twoje transakcje</h2>
 
       <div class="filter-section">
-        <input type="text" v-model="search" placeholder="Podaj tytuł transakcji" />
+        <input type="text" v-model="search" placeholder="Podaj tytuł transakcji"/>
         <button @click="isFilterModalVisible = true">Filtruj</button>
         <button class="back-button" @click="router.push('/home')">Wróć na stronę główną</button>
       </div>
+
 
       <TransactionCard
           v-for="(tx, index) in visibleTransactions"
@@ -23,11 +24,11 @@
             <h3>Filtruj transakcje</h3>
 
             <label>Data od:
-              <input type="date" v-model="filters.startDate" />
+              <input type="date" v-model="filters.startDate"/>
             </label>
 
             <label>Data do:
-              <input type="date" v-model="filters.endDate" />
+              <input type="date" v-model="filters.endDate"/>
             </label>
 
             <label>Kategorie:</label>
@@ -53,11 +54,11 @@
             </label>
 
             <label>Kwota od:
-              <input type="number" step="0.01" v-model.number="filters.startAmount" />
+              <input type="number" step="0.01" v-model.number="filters.startAmount"/>
             </label>
 
             <label>Kwota do:
-              <input type="number" step="0.01" v-model.number="filters.endAmount" />
+              <input type="number" step="0.01" v-model.number="filters.endAmount"/>
             </label>
 
             <div class="modal-actions">
@@ -82,7 +83,7 @@
     </main>
 
     <footer class="footer">
-      © Wojskowa Akademia Techniczna 2025<br />
+      © Wojskowa Akademia Techniczna 2025<br/>
       ZeniVault
     </footer>
   </div>
@@ -92,7 +93,7 @@
 import {ref, computed, onMounted} from 'vue'
 import HeaderUser from '@/components/HeaderUser.vue'
 import TransactionCard from '@/components/TransactionCard.vue'
-import { useRouter } from 'vue-router'
+import {useRouter} from 'vue-router'
 // import {keycloak} from "@/auth/keycloak.js"
 import axios from "axios"
 import {API_URL} from "@/constants/const.js"
@@ -169,7 +170,7 @@ const applyFilter = async () => {
         endDate: filters.value.endDate
       },
       paramsSerializer: params => {
-        return qs.stringify(params, { arrayFormat: 'repeat' });
+        return qs.stringify(params, {arrayFormat: 'repeat'});
       }
     });
 
@@ -234,6 +235,12 @@ const cancelDelete = () => {
 </script>
 
 <style scoped>
+/*.transactions-wrapper {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}*/
+
 .transaction-page {
   background-color: #5118fd;
   min-height: 100vh;
@@ -308,7 +315,7 @@ h2 {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;

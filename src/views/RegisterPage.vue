@@ -190,8 +190,18 @@ const register = async () => {
 
     await router.push('/ustaw-saldo')
   } catch (err) {
-    console.log('Błąd podczas rejestracji: ', err)
-    message.value = err.response?.data?.message || 'Coś poszło nie tak!'
+    const status = err.response?.status
+    const backendMsg = err.response?.data?.message || ''
+
+    if (status === 409) {
+      message.value = 'Taki użytkownik już istnieje!'
+    }
+    else if(status === 500){
+      message.value = 'Taki mail już istnieje!'
+    }
+    else {
+      message.value = backendMsg || 'Wystąpił błąd podczas logowania'
+    }
   }
 }
 </script>
