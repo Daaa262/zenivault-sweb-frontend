@@ -71,7 +71,7 @@ import HeaderUser from '@/components/HeaderUser.vue'
 import {useRouter} from 'vue-router'
 import {API_URL} from '../constants/const.ts'
 import axios from 'axios'
-import {keycloak} from '../auth/keycloak';
+// import {keycloak} from '../auth/keycloak';
 import { reactive, watch, ref, onMounted } from 'vue'
 
 const router = useRouter()
@@ -105,7 +105,8 @@ watch(() => transaction.transactionType, async (newType) => {
   categorySelectDisabled.value = false
 
   try {
-    const token = keycloak.token
+    // const token = keycloak.token
+    const token = localStorage.getItem('authToken')
     const endpoint = newType === 'income' ? '/incomes/categories' : '/expenses/categories'
 
     const res = await axios.get(`${API_URL}${endpoint}`, {
@@ -125,7 +126,8 @@ watch(() => transaction.transactionType, async (newType) => {
 const submitForm = async () => {
 
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.post(`${API_URL}/new/transaction`, transaction, {
       headers: {

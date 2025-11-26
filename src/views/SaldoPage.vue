@@ -27,7 +27,7 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import {keycloak} from "@/auth/keycloak.js";
+// import {keycloak} from "@/auth/keycloak.js";
 import axios from "axios";
 import {API_URL} from "@/constants/const.js";
 import {ref} from 'vue'
@@ -39,9 +39,11 @@ const saldoAmount = ref([])
 const submitForm = async () => {
 
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
+    console.log(token)
 
-    const res = await axios.post(`${API_URL}/saldo`, saldoAmount.value, {
+    const res = await axios.post(`${API_URL}/saldo`, {saldoAmount: saldoAmount.value}, {
       headers: {
         Authorization: `Bearer ${token}`,
         'Content-Type': 'application/json'
@@ -59,7 +61,7 @@ const submitForm = async () => {
       console.log('STATUS:', err.response?.status)
       console.log('DATA:', err.response?.data)
     }
-    await router.push('/home')
+    await router.push('/')
   }
 }
 

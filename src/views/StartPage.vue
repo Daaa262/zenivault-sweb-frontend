@@ -24,16 +24,15 @@
 
 <script setup>
 import HeaderGuest from '@/components/HeaderGuest.vue'
-import {keycloak} from "@/auth/keycloak.js";
+// import {keycloak} from "@/auth/keycloak.js";
 import {ref} from "vue";
+import {useRouter} from "vue-router";
 
+const router = useRouter()
 const username = ref()
 
-const login = () => {
-  keycloak.login({
-    redirectUri: 'http://localhost:5173/home',
-    loginHint: username.value
-  });
+const login = async () => {
+  await router.push('/login')
 };
 </script>
 

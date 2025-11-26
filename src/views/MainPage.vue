@@ -26,7 +26,9 @@
             <span>
             {{ Number(category.totalAmount).toFixed(2) }} PLN — {{ category.categoryName }}
             </span>
-            <span :class="Math.round(category.budgetProcent * 100) > 100 ? 'red' : 'green'">{{ Math.round(category.budgetProcent * 100) }}%</span>
+            <span :class="Math.round(category.budgetProcent * 100) > 100 ? 'red' : 'green'">{{
+                Math.round(category.budgetProcent * 100)
+              }}%</span>
           </li>
         </ul>
         <template #footer>
@@ -89,7 +91,7 @@ import Card from '@/components/Card.vue'
 import axios from 'axios'
 import {ref, onMounted} from 'vue'
 import {API_URL} from '../constants/const.ts'
-import { keycloak } from '../auth/keycloak';
+// import {keycloak} from '../auth/keycloak';
 import {useRouter} from "vue-router";
 
 const router = useRouter()
@@ -100,6 +102,16 @@ const formattedDate = today.toLocaleDateString('pl-PL', {
   month: 'long',
   year: 'numeric'
 })
+
+const formatDate = (dateString) => {
+  if (!dateString) return ''
+  const date = new Date(dateString)
+  return date.toLocaleDateString('pl-PL', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric'
+  })
+}
 
 const saldo = ref(0)
 const euroSaldo = ref(0)
@@ -115,7 +127,8 @@ const lastTransactions = ref([])
 
 const getMainInformation = async () => {
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.get(`${API_URL}/index`, {
       headers: {
@@ -126,21 +139,17 @@ const getMainInformation = async () => {
 
     const data = res.data
 
-    if(data.isNew) {
-      await router.push('/ustaw-saldo')
-    }else{
-      saldo.value = data.saldo?.toFixed(2) ?? '0.00'
-      euroSaldo.value = data.euroSaldo?.toFixed(2) ?? '0.00'
-      usdSaldo.value = data.usdSaldo?.toFixed(2) ?? '0.00'
-      weeklyExpenses.value = data.weeklyExpenses?.toFixed(2) ?? '0.00'
-      weeklyChange.value = data.weeklyChange?.toFixed(2) ?? '0.00'
-      meanOfWeeklyExpenses.value = data.meanOfWeeklyExpenses?.toFixed(2) ?? '0.00'
-      categories.value = data.categories ?? []
-      savingsBalance.value = data.savingsBalance?.toFixed(2) ?? '0.00'
-      savingsBalanceEuro.value = data.savingsBalanceEuro?.toFixed(2) ?? '0.00'
-      lastObligations.value = data.lastObligations ?? []
-      lastTransactions.value = data.lastTransactions ?? []
-    }
+    saldo.value = data.saldo?.toFixed(2) ?? '0.00'
+    euroSaldo.value = data.euroSaldo?.toFixed(2) ?? '0.00'
+    usdSaldo.value = data.usdSaldo?.toFixed(2) ?? '0.00'
+    weeklyExpenses.value = data.weeklyExpenses?.toFixed(2) ?? '0.00'
+    weeklyChange.value = data.weeklyChange?.toFixed(2) ?? '0.00'
+    meanOfWeeklyExpenses.value = data.meanOfWeeklyExpenses?.toFixed(2) ?? '0.00'
+    categories.value = data.categories ?? []
+    savingsBalance.value = data.savingsBalance?.toFixed(2) ?? '0.00'
+    savingsBalanceEuro.value = data.savingsBalanceEuro?.toFixed(2) ?? '0.00'
+    lastObligations.value = data.lastObligations ?? []
+    lastTransactions.value = data.lastTransactions ?? []
 
   } catch (err) {
     console.error('Błąd podczas pobierania danych:', err)

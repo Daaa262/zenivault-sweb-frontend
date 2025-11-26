@@ -8,7 +8,7 @@
         <div class="left-buttons">
           <router-link
               to="/informacje"
-              :class="['btn', 'ghost', { active: route.path === '/informacje' }]"
+              :class="['btn', 'ghost', { active: router.path === '/informacje' }]"
           >
             O nas
           </router-link>
@@ -22,15 +22,13 @@
 </template>
 
 <script setup>
-import { useRoute } from 'vue-router'
-import { keycloak } from '../auth/keycloak.js'
+import { useRouter } from 'vue-router'
+// import { keycloak } from '../auth/keycloak.js'
 
-const route = useRoute()
+const router = useRouter()
 
-const login = () => {
-  keycloak.login({
-    redirectUri: 'http://localhost:5173/home'
-  });
+const login = async () => {
+  await router.push('/login')
 };
 </script>
 

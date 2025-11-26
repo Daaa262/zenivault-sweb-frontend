@@ -54,7 +54,7 @@
 </template>
 
 <script setup>
-import {keycloak} from "@/auth/keycloak.js";
+// import {keycloak} from "@/auth/keycloak.js";
 import axios from "axios";
 import {API_URL} from "@/constants/const.js";
 import {ref} from "vue";
@@ -106,7 +106,8 @@ const updateSavingsGoal = async () => {
   const data = buildPayload()
 
   try {
-    const token = keycloak.token
+    // const token = keycloak.token
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.patch(`${API_URL}/saving_goal/update/${goal.value.id}`, data,{
       headers: {
@@ -126,7 +127,8 @@ const updateSavingsGoal = async () => {
 
 const deleteSavingsGoal = async (savingsGoalId) => {
   try {
-    const token = keycloak.token
+    // const token = keycloak.token
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.delete(`${API_URL}/saving_goal/delete/${savingsGoalId}`, {
       headers: {

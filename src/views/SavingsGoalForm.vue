@@ -45,7 +45,7 @@
 <script setup>
 import HeaderUser from '@/components/HeaderUser.vue'
 import { useRouter } from 'vue-router'
-import {keycloak} from "@/auth/keycloak.js";
+// import {keycloak} from "@/auth/keycloak.js";
 import axios from "axios";
 import {API_URL} from "@/constants/const.js";
 
@@ -61,7 +61,8 @@ const savingsGoal = {
 const submitForm = async () => {
 
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.post(`${API_URL}/new/savings_goal`, savingsGoal, {
       headers: {

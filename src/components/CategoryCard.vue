@@ -36,7 +36,7 @@
 </template>
 
 <script setup>
-import {keycloak} from "@/auth/keycloak.js";
+// import {keycloak} from "@/auth/keycloak.js";
 import axios from "axios";
 import {API_URL} from "@/constants/const.js";
 import {ref} from "vue";
@@ -53,7 +53,8 @@ const budget = ref({
 
 const setBudget = async () => {
   try {
-    const token = keycloak.token
+    // const token = keycloak.token
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.post(`${API_URL}/new/budget`, budget.value,{
       headers: {

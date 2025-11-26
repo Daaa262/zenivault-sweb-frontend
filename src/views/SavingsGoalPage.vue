@@ -28,7 +28,7 @@
 import {ref, onMounted} from 'vue'
 import HeaderUser from '@/components/HeaderUser.vue'
 import { useRouter } from 'vue-router'
-import {keycloak} from "@/auth/keycloak.js";
+// import {keycloak} from "@/auth/keycloak.js";
 import axios from "axios";
 import {API_URL} from "@/constants/const.js";
 import SavingsGoalCard from "@/components/SavingsGoalCard.vue";
@@ -46,7 +46,8 @@ const savingsGoals = ref([])
 
 const getAllSavingsGoals = async () => {
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.get(`${API_URL}/savings/goals`, {
       headers: {

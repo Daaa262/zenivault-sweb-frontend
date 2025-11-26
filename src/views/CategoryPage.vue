@@ -28,7 +28,7 @@
 import {ref, onMounted} from 'vue'
 import HeaderUser from '@/components/HeaderUser.vue'
 import { useRouter } from 'vue-router'
-import {keycloak} from "@/auth/keycloak.js";
+// import {keycloak} from "@/auth/keycloak.js";
 import axios from "axios";
 import {API_URL} from "@/constants/const.js";
 import CategoryCard from "@/components/CategoryCard.vue";
@@ -47,7 +47,8 @@ const categories = ref([])
 
 const getAllCategories = async () => {
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.get(`${API_URL}/expense/categories/summary`, {
       headers: {

@@ -94,7 +94,7 @@ import ScatterChart from '@/components/ScatterChart.vue'
 import axios from 'axios'
 import {ref, onMounted, computed} from 'vue'
 import {API_URL} from '@/constants/const.js'
-import {keycloak} from '@/auth/keycloak.js'
+// import {keycloak} from '@/auth/keycloak.js'
 
 const averageThisWeek = ref(0)
 const averageLastWeek = ref(0)
@@ -113,7 +113,8 @@ const router = useRouter()
 
 const getAnalysisData = async () => {
   try {
-    const token = keycloak.token
+    // const token = keycloak.token
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.get(`${API_URL}/summary`, {
       headers: {

@@ -11,7 +11,7 @@
 </template>
 
 <script setup>
-import {keycloak} from "@/auth/keycloak.js";
+// import {keycloak} from "@/auth/keycloak.js";
 import axios from "axios";
 import {API_URL} from "@/constants/const.js";
 import {useRouter} from 'vue-router'
@@ -25,7 +25,8 @@ const props = defineProps({
 
 const letPaid = async () => {
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.post(`${API_URL}/update/obligation/${props.obligation.id}`, {}, {
       headers: {

@@ -93,7 +93,7 @@ import {ref, computed, onMounted} from 'vue'
 import HeaderUser from '@/components/HeaderUser.vue'
 import TransactionCard from '@/components/TransactionCard.vue'
 import { useRouter } from 'vue-router'
-import {keycloak} from "@/auth/keycloak.js"
+// import {keycloak} from "@/auth/keycloak.js"
 import axios from "axios"
 import {API_URL} from "@/constants/const.js"
 import qs from 'qs';
@@ -117,7 +117,8 @@ const transactionIdToDelete = ref(0)
 
 const getAllTransactions = async () => {
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.get(`${API_URL}/transactions`, {
       headers: {
@@ -149,7 +150,8 @@ const filters = ref({
 
 const applyFilter = async () => {
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
 
     console.log('Filters: ', filters.value)
 
@@ -200,7 +202,8 @@ const cancelFilter = () => {
 
 const deleteTransaction = async () => {
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
     const id = transactionIdToDelete.value;
 
     await axios.delete(`${API_URL}/transaction/delete/${id}`, {

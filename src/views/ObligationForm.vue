@@ -48,7 +48,7 @@
 <script setup>
 import HeaderUser from '@/components/HeaderUser.vue'
 import { useRouter } from 'vue-router'
-import {keycloak} from "@/auth/keycloak.js";
+// import {keycloak} from "@/auth/keycloak.js";
 import axios from "axios";
 import {API_URL} from "@/constants/const.js";
 import { ref, onMounted } from 'vue'
@@ -66,7 +66,8 @@ const obligation = {
 
 const submitForm = async () => {
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.post(`${API_URL}/new/obligation`, obligation, {
       headers: {
@@ -96,7 +97,8 @@ const cancel = () => {
 
 const fetchCategories = async () => {
   try {
-    const token = keycloak.token
+    // const token = keycloak.token
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.get(`${API_URL}/expenses/categories`, {
       headers: {

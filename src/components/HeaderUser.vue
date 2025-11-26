@@ -12,7 +12,7 @@
         </div>
         <div class="right-buttons">
           <button @click="logout" class="btn filled">Wyloguj</button>
-          <button class="btn filled" @click="goToAccount">Moje konto</button>
+<!--          <button class="btn filled" @click="goToAccount">Moje konto</button>-->
         </div>
       </div>
     </div>
@@ -20,17 +20,19 @@
 </template>
 
 <script setup lang="ts">
-import {keycloak} from "../auth/keycloak.js";
+// import {keycloak} from "../auth/keycloak.js";
+import {useRouter} from "vue-router";
 
-const logout = () => {
-  keycloak.logout({
-    redirectUri: 'http://localhost:5173/'
-  });
+const router = useRouter()
+
+const logout = async () => {
+  localStorage.removeItem('authToken')
+  await router.push('/')
 };
 
-const goToAccount = () => {
-  window.location.href = keycloak.createAccountUrl({ redirectUri: 'http://localhost:5173/home' })
-};
+// const goToAccount = () => {
+//   window.location.href = keycloak.createAccountUrl({ redirectUri: 'http://localhost:5173/home' })
+// };
 </script>
 
 <style scoped>

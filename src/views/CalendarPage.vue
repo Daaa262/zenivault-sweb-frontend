@@ -55,7 +55,7 @@ import { useRouter } from 'vue-router'
 import HeaderUser from '@/components/HeaderUser.vue'
 import ObligationCardPaid from '@/components/ObligationCardPaid.vue'
 import ObligationCardNotPaid from '@/components/ObligationCardNotPaid.vue'
-import {keycloak} from "@/auth/keycloak.js";
+// import {keycloak} from "@/auth/keycloak.js";
 import axios from "axios";
 import {API_URL} from "@/constants/const.js";
 
@@ -68,7 +68,8 @@ const paid = ref([])
 
 const getAllObligations = async () => {
   try {
-    const token = keycloak.token;
+    // const token = keycloak.token;
+    const token = localStorage.getItem('authToken')
 
     const res = await axios.get(`${API_URL}/obligations`, {
       headers: {
