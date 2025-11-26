@@ -1,1 +1,1 @@
-export const API_URL = 'https://zenivault-app-sweb-v2.onrender.com'
+export const API_URL = 'https://zenivault-app-v3.onrender.com'
