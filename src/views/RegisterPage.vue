@@ -14,7 +14,7 @@
             placeholder="Twój nickname"
             class="input-field"
         />
-        <p v-if="errors.username" class="error">{{ errors.username }}</p>
+        <p v-if="filteredUsername" class="error">{{ filteredUsername }}</p>
 
         <!-- EMAIL -->
         <input
@@ -79,7 +79,7 @@
 
 <script setup>
 import HeaderGuest from '@/components/HeaderGuest.vue'
-import { ref } from 'vue'
+import {computed, ref} from 'vue'
 import { API_URL } from '@/constants/const.js'
 import axios from 'axios'
 import { useRouter, useRoute } from 'vue-router'
@@ -95,6 +95,14 @@ const form = ref({
   first_name: '',
   last_name: ''
 })
+
+
+const filteredUsername = computed(() => {
+  if(!form.value.username) return 'Podaj username'
+  if(!usernameRegex.test(form.value.username)) return 'Wpisz poprawne username'
+  return ''
+})
+
 
 if (route.query.username) {
   form.value.username = route.query.username
