@@ -7,12 +7,59 @@
         <img src="/ZeniVault_napis.png" alt="ZeniVault" class="logo-text" />
         <p class="subtitle">Dołącz do nas i kontroluj swoje finanse</p>
 
-        <input type="text" v-model="form.username" placeholder="Twój nickname" class="input-field" />
-        <input type="email" v-model="form.email" placeholder="Twój email" class="input-field" />
-        <input type="password" v-model="form.password" placeholder="Hasło" class="input-field" />
-        <input type="password" v-model="form.password2" placeholder="Powtórz hasło" class="input-field" />
-        <input type="text" v-model="form.first_name" placeholder="Imię" class="input-field" />
-        <input type="text" v-model="form.last_name" placeholder="Nazwisko" class="input-field" />
+        <!-- USERNAME -->
+        <input
+            type="text"
+            v-model="form.username"
+            placeholder="Twój nickname"
+            class="input-field"
+        />
+        <p v-if="errors.username" class="error">{{ errors.username }}</p>
+
+        <!-- EMAIL -->
+        <input
+            type="email"
+            v-model="form.email"
+            placeholder="Twój email"
+            class="input-field"
+        />
+        <p v-if="errors.email" class="error">{{ errors.email }}</p>
+
+        <!-- PASSWORD -->
+        <input
+            type="password"
+            v-model="form.password"
+            placeholder="Hasło"
+            class="input-field"
+        />
+        <p v-if="errors.password" class="error">{{ errors.password }}</p>
+
+        <!-- PASSWORD 2 -->
+        <input
+            type="password"
+            v-model="form.password2"
+            placeholder="Powtórz hasło"
+            class="input-field"
+        />
+        <p v-if="errors.password2" class="error">{{ errors.password2 }}</p>
+
+        <!-- FIRST NAME -->
+        <input
+            type="text"
+            v-model="form.first_name"
+            placeholder="Imię"
+            class="input-field"
+        />
+        <p v-if="errors.first_name" class="error">{{ errors.first_name }}</p>
+
+        <!-- LAST NAME -->
+        <input
+            type="text"
+            v-model="form.last_name"
+            placeholder="Nazwisko"
+            class="input-field"
+        />
+        <p v-if="errors.last_name" class="error">{{ errors.last_name }}</p>
 
         <button class="start-button" @click="register">Zarejestruj się</button>
         <p v-if="message" class="message">{{ message }}</p>
@@ -33,11 +80,12 @@
 <script setup>
 import HeaderGuest from '@/components/HeaderGuest.vue'
 import { ref } from 'vue'
-import {API_URL} from "@/constants/const.js";
+import { API_URL } from '@/constants/const.js'
 import axios from 'axios'
-import {useRouter} from "vue-router";
+import { useRouter, useRoute } from 'vue-router'
 
 const router = useRouter()
+const route = useRoute()
 
 const form = ref({
   username: '',
@@ -48,13 +96,77 @@ const form = ref({
   last_name: ''
 })
 
-const message = ref('')
+if (route.query.username) {
+  form.value.username = route.query.username
+}
 
-const register = async () => {
-  if (form.value.password !== form.value.password2) {
-    message.value = 'Hasła nie są zgodne!'
-    return
+const message = ref('')
+const errors = ref({
+  username: '',
+  email: '',
+  password: '',
+  password2: '',
+  first_name: '',
+  last_name: ''
+})
+
+// REGEX-y
+const usernameRegex = /^[a-zA-Z0-9]{3,20}$/
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const passwordRegex =
+    /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+={}[\]|:;"'<>,.?/~`]).{8,}$/
+
+// WALIDACJA FORMULARZA
+const validateForm = () => {
+  let valid = true
+
+  errors.value = {
+    username: '',
+    email: '',
+    password: '',
+    password2: '',
+    first_name: '',
+    last_name: ''
   }
+
+  if (!usernameRegex.test(form.value.username)) {
+    errors.value.username =
+        'Nazwa użytkownika musi mieć 3–20 znaków i zawierać tylko litery lub cyfry (bez spacji).'
+    valid = false
+  }
+
+  if (!emailRegex.test(form.value.email)) {
+    errors.value.email = 'Podaj poprawny adres email.'
+    valid = false
+  }
+
+  if (!passwordRegex.test(form.value.password)) {
+    errors.value.password =
+        'Hasło musi mieć min. 8 znaków, wielką literę, cyfrę i znak specjalny.'
+    valid = false
+  }
+
+  if (form.value.password !== form.value.password2) {
+    errors.value.password2 = 'Hasła muszą być identyczne.'
+    valid = false
+  }
+
+  if (!form.value.first_name.trim()) {
+    errors.value.first_name = 'Imię jest wymagane.'
+    valid = false
+  }
+
+  if (!form.value.last_name.trim()) {
+    errors.value.last_name = 'Nazwisko jest wymagane.'
+    valid = false
+  }
+
+  return valid
+}
+
+// REJESTRACJA
+const register = async () => {
+  if (!validateForm()) return
 
   try {
     const response = await axios.post(`${API_URL}/auth/register`, {
@@ -64,6 +176,7 @@ const register = async () => {
       firstName: form.value.first_name,
       lastName: form.value.last_name
     })
+
     message.value = 'Rejestracja zakończona sukcesem!'
     console.log(response.data)
 
@@ -71,7 +184,7 @@ const register = async () => {
       username: form.value.username,
       password: form.value.password
     })
-    console.log(loginResponse.data)
+
     const token = loginResponse.data.token
     localStorage.setItem('authToken', token)
 
@@ -169,5 +282,13 @@ const register = async () => {
   margin-top: 0.5rem;
   color: #ffd700;
   font-weight: bold;
+}
+
+.error {
+  color: #ffcc00;
+  font-size: 0.9rem;
+  margin-top: -0.7rem;
+  text-align: left;
+  width: 100%;
 }
 </style>

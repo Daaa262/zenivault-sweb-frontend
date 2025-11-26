@@ -32,7 +32,10 @@ const router = useRouter()
 const username = ref()
 
 const login = async () => {
-  await router.push('/login')
+  await router.push({
+    path: '/register',
+    query: { username: username.value }
+  })
 };
 </script>
 
